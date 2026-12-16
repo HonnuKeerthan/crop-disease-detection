@@ -138,15 +138,7 @@ python -m unittest tests.smoke_test -v
 
 The smoke test covers registration, login, upload validation, prediction storage, dashboard, PDF report, delete, and access control. It uses a stand-in for the model, so it checks the web app, not model accuracy.
 
-## Screenshots
 
-Add your screenshots to a `docs/screenshots/` folder and link them here:
-
-```markdown
-![Home](docs/screenshots/home.png)
-![Detection](docs/screenshots/detect.png)
-![Result](docs/screenshots/result.png)
-![Dashboard](docs/screenshots/dashboard.png)
 ```
 
 ## Sharing the model and dataset (GitHub size limits)
