@@ -1,3 +1,7 @@
+
+
+
+
 # LeafScan: Crop Disease Detection using Machine Learning
 
 A web application that detects plant diseases from a photo of a leaf. Upload an image, and the app predicts the disease with an **EfficientNetB4** deep learning model, shows a confidence score, and explains the symptoms, causes, treatment and prevention. Every prediction is saved to a SQLite database and shown on a personal dashboard.
@@ -174,3 +178,6 @@ Document the download link and where to place the file (`models/`) in this READM
 ## License
 
 Choose a license (for example MIT) and add a `LICENSE` file. PlantVillage has its own license terms; check them before redistributing the data.
+
+## Project demo
+https://youtu.be/EqgCkVfYP_4
