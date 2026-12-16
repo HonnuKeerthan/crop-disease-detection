@@ -117,16 +117,7 @@ Outputs:
 - `reports/training_curves.png`, `reports/history.csv`
 - `reports/classification_report.txt`, `reports/confusion_matrix.png`, `reports/metrics.json`
 
-### Results
 
-Fill this in with **your own** numbers from `reports/metrics.json` after training. Do not copy figures from elsewhere.
-
-| Run | Training accuracy | Validation accuracy | Test accuracy |
-|---|---|---|---|
-| Sample (100 images/class) | | | |
-| Full dataset | | | |
-
-If problems appear: out-of-memory → `--batch-size 8`; Metal/GPU errors → `--cpu`.
 
 ## Run the web app
 
