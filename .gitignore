@@ -1,0 +1,25 @@
+# Environment
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Data and models (too large for GitHub)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*.keras
+models/*.h5
+models/class_names.json
+
+# Runtime files
+database/*.db
+database/secret.key
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# Editor
+.vscode/
+.idea/

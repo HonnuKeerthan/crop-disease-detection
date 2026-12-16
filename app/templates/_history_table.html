@@ -1,0 +1,28 @@
+<div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Leaf</th><th>Crop</th><th>Result</th><th>Status</th><th>Confidence</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td><img class="thumb" loading="lazy" src="{{ url_for('main.image', filename=r.image_filename) }}" alt="{{ r.crop }} leaf"></td>
+        <td>{{ r.crop }}</td>
+        <td><a href="{{ url_for('main.result', pid=r.id) }}">{{ r.predicted_disease }}</a></td>
+        <td>{% if r.is_healthy %}<span class="badge healthy">Healthy</span>{% else %}<span class="badge infected">Infected</span>{% endif %}</td>
+        <td>{{ '%.1f'|format(r.confidence) }}%</td>
+        <td>{{ r.created_at }}</td>
+        <td>
+          <div class="row-actions">
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('main.result', pid=r.id) }}">View</a>
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('main.report', pid=r.id) }}">Report</a>
+            <form class="inline-form" method="post" action="{{ url_for('main.delete', pid=r.id) }}" data-confirm="Delete this prediction and its image?">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="back" value="{{ back }}">
+              <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ row.predicted_disease }}: LeafScan{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head"><a href="{{ url_for('main.detect') }}">Analyze another leaf</a></div>
+  <div class="result-grid">
+    <div class="side-stack">
+      <img class="leaf-photo" src="{{ url_for('main.image', filename=row.image_filename) }}" alt="Uploaded {{ row.crop|lower }} leaf">
+
+      <div class="panel">
+        <h2 style="font-size:1.2rem">Model's top guesses</h2>
+        <ul class="top-list">
+          {% for t in top %}
+          <li>
+            <div class="bar-row"><span>{{ t.crop }}: {{ t.disease }}</span><strong>{{ '%.1f'|format(t.confidence) }}%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: {{ [t.confidence, 100]|min }}%"></div></div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      {% if row.is_healthy %}<span class="badge healthy">Healthy plant</span>{% else %}<span class="badge infected">Infected plant</span>{% endif %}
+      <h1 class="result-title">{{ row.predicted_disease }}</h1>
+      <p class="muted" style="margin:0">Crop: {{ row.crop }}</p>
+
+      <div class="confidence">
+        {% set dash = (row.confidence / 100 * 326.7)|round(1) %}
+        <svg class="ring-chart {% if low_confidence %}low{% endif %}" viewBox="0 0 120 120" role="img" aria-label="Confidence {{ '%.1f'|format(row.confidence) }} percent">
+          <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
+          <circle class="bar" cx="60" cy="60" r="52" fill="none" stroke-width="10" transform="rotate(-90 60 60)" stroke-dasharray="{{ dash }} 326.7" data-dash="{{ dash }} 326.7"/>
+          <text x="60" y="68" text-anchor="middle">{{ '%.0f'|format(row.confidence) }}%</text>
+        </svg>
+        <div><strong>Confidence</strong><div class="muted">How sure the model is about this result.</div></div>
+      </div>
+
+      {% if low_confidence %}
+      <div class="notice"><strong>The model is not very sure about this leaf.</strong> Try a clearer, closer photo in daylight, and check the other guesses before you act.</div>
+      {% endif %}
+
+      {% if info %}
+        {% if info.is_healthy %}
+        <div class="info-block"><h2>What this means</h2><p style="margin:0">{{ info.causes }}</p></div>
+        {% endif %}
+        <div class="info-block"><h2>Symptoms</h2><ul>{% for s in info.symptoms %}<li>{{ s }}</li>{% endfor %}</ul></div>
+        {% if not info.is_healthy %}
+        <div class="info-block"><h2>Causes</h2><p style="margin:0">{{ info.causes }}</p></div>
+        {% endif %}
+        <div class="info-block"><h2>{% if info.is_healthy %}Care{% else %}Recommended treatment{% endif %}</h2><ul>{% for s in info.treatment %}<li>{{ s }}</li>{% endfor %}</ul></div>
+        <div class="info-block"><h2>Preventive measures</h2><ul>{% for s in info.prevention %}<li>{{ s }}</li>{% endfor %}</ul></div>
+      {% else %}
+        <p class="muted">No detailed notes are stored for this class.</p>
+      {% endif %}
+
+      <p class="disclaimer">{{ disclaimer }}</p>
+
+      <div class="actions">
+        <a class="btn" href="{{ url_for('main.report', pid=row.id) }}">Download PDF report</a>
+        <a class="btn btn-ghost" href="{{ url_for('main.detect') }}">Analyze another leaf</a>
+        <form class="inline-form" method="post" action="{{ url_for('main.delete', pid=row.id) }}" data-confirm="Delete this prediction and its image?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="back" value="{{ url_for('main.history') }}">
+          <button class="btn btn-danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

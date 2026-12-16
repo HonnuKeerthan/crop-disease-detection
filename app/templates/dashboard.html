@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Dashboard: LeafScan{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head head-row">
+    <div><h1>Your dashboard</h1><p class="muted" style="margin:0">A summary of every leaf you have analyzed.</p></div>
+    <a class="btn" href="{{ url_for('main.detect') }}">Analyze a new leaf</a>
+  </div>
+
+  {% if totals.total == 0 %}
+  <div class="panel empty">
+    <h2>No predictions yet</h2>
+    <p class="muted">Upload your first leaf photo and your statistics will show up here.</p>
+    <a class="btn" href="{{ url_for('main.detect') }}">Upload a leaf image</a>
+  </div>
+  {% else %}
+  {% set healthy_pct = (totals.healthy / totals.total * 100)|round(1) %}
+  <div class="stats">
+    <div class="stat primary"><div class="num">{{ totals.total }}</div><div class="label">Total predictions</div></div>
+    <div class="stat"><div class="num">{{ totals.healthy }}</div><div class="label">Healthy plants detected</div></div>
+    <div class="stat"><div class="num">{{ totals.infected }}</div><div class="label">Infected plants detected</div></div>
+    <div class="stat"><div class="num">{{ '%.0f'|format(totals.avg_conf) }}%</div><div class="label">Average confidence</div></div>
+  </div>
+
+  <div class="dash-cols">
+    <div class="panel">
+      <h2 style="font-size:1.25rem">Healthy versus infected</h2>
+      <div class="donut-wrap">
+        <div class="donut" role="img" aria-label="{{ healthy_pct }} percent healthy" style="background: conic-gradient(var(--leaf) 0 {{ healthy_pct }}%, #d99a2b 0)"></div>
+        <ul class="legend">
+          <li><span class="dot" style="background:var(--leaf)"></span>Healthy: {{ totals.healthy }}</li>
+          <li><span class="dot" style="background:#d99a2b"></span>Infected: {{ totals.infected }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:1.25rem">Problems found most often</h2>
+      {% if by_disease %}
+      <ul class="top-list">
+        {% set biggest = by_disease[0].n %}
+        {% for d in by_disease %}
+        <li>
+          <div class="bar-row"><span>{{ d.crop }}: {{ d.predicted_disease }}</span><strong>{{ d.n }}</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (d.n / biggest * 100)|round(0) }}%"></div></div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="muted" style="margin:0">All your scans so far showed healthy leaves.</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:2rem">
+    <div class="head-row" style="margin-bottom:.75rem">
+      <h2 style="font-size:1.25rem;margin:0">Recent predictions</h2>
+      <a href="{{ url_for('main.history') }}">See all history</a>
+    </div>
+    {% set rows = recent %}{% set back = url_for('main.dashboard') %}
+    {% include "_history_table.html" %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

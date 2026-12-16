@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Photograph a leaf. Find out what is wrong with it.</h1>
+      <p class="lead">Upload a photo of a crop leaf and get the likely disease, how sure the model is, and what to do next.</p>
+      <div class="actions">
+        <a class="btn" href="{{ url_for('main.detect') }}">Upload a leaf image</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <svg class="leaf-scan" viewBox="0 0 420 520" role="img" aria-label="Illustration of a leaf being scanned, with three lesions outlined">
+      <defs>
+        <clipPath id="leafclip"><path id="leafshape" d="M210 20C330 90 380 230 330 360 300 430 250 460 210 470 170 460 120 430 90 360 40 230 90 90 210 20Z"/></clipPath>
+        <linearGradient id="leafgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9b45"/><stop offset="1" stop-color="#1d6b3a"/></linearGradient>
+        <linearGradient id="bandgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f5c2" stop-opacity="0"/><stop offset=".85" stop-color="#d8f5c2" stop-opacity=".75"/><stop offset="1" stop-color="#ffffff" stop-opacity=".95"/></linearGradient>
+      </defs>
+      <path d="M210 468L210 508" stroke="#14502b" stroke-width="7" stroke-linecap="round"/>
+      <use href="#leafshape" fill="url(#leafgrad)"/>
+      <g clip-path="url(#leafclip)">
+        <g stroke="#cfe8c4" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M210 40V470"/>
+          <path d="M210 120Q150 110 115 80M210 120Q270 110 305 80"/>
+          <path d="M210 190Q140 180 80 140M210 190Q280 180 340 140"/>
+          <path d="M210 260Q135 255 60 215M210 260Q285 255 360 215"/>
+          <path d="M210 330Q145 330 80 300M210 330Q275 330 340 300"/>
+          <path d="M210 395Q165 395 125 375M210 395Q255 395 295 375"/>
+        </g>
+        <circle cx="150" cy="205" r="21" fill="#8a5a2b"/><circle cx="150" cy="205" r="29" fill="none" stroke="#d9b84a" stroke-width="5" stroke-opacity=".8"/>
+        <circle cx="275" cy="275" r="15" fill="#8a5a2b"/><circle cx="275" cy="275" r="22" fill="none" stroke="#d9b84a" stroke-width="5" stroke-opacity=".8"/>
+        <circle cx="178" cy="345" r="11" fill="#8a5a2b"/><circle cx="178" cy="345" r="17" fill="none" stroke="#d9b84a" stroke-width="4" stroke-opacity=".8"/>
+        <rect class="scan-band" x="0" y="0" width="420" height="80" fill="url(#bandgrad)"/>
+      </g>
+      <g fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 6">
+        <circle class="ring r1" cx="150" cy="205" r="42" />
+        <circle class="ring r2" cx="275" cy="275" r="35" />
+        <circle class="ring r3" cx="178" cy="345" r="29" />
+      </g>
+      <g font-family="Figtree, sans-serif" font-size="15" font-weight="600" fill="#10261a">
+        <g class="ring r1"><rect x="8" y="148" width="64" height="26" rx="13" fill="#fff"/><text x="40" y="166" text-anchor="middle">Lesion</text><path d="M72 161L106 190" stroke="#fff" stroke-width="2.5"/></g>
+        <g class="ring r2"><rect x="338" y="236" width="64" height="26" rx="13" fill="#fff"/><text x="370" y="254" text-anchor="middle">Lesion</text><path d="M338 253L305 268" stroke="#fff" stroke-width="2.5"/></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What you get from one photo</h2>
+      <p class="muted">Every result is stored in your history so you can compare leaves over time.</p>
+    </div>
+    <div class="gets">
+      <div class="get">
+        <span class="get-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-9 16-10-1 9-4 17-9 17Z"/><path d="M4 21c3-6 6-9 10-11"/></svg></span>
+        <div><h3>The likely disease</h3><p>27 conditions and healthy leaves across tomato, potato, pepper, apple, grape and corn.</p></div>
+      </div>
+      <div class="get">
+        <span class="get-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><h3>A confidence score</h3><p>See how sure the model is, plus its next two guesses, and a warning when it is unsure.</p></div>
+      </div>
+      <div class="get">
+        <span class="get-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>
+        <div><h3>Symptoms, causes and treatment</h3><p>Plain-language notes on what to look for and what growers usually do about it.</p></div>
+      </div>
+      <div class="get">
+        <span class="get-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></span>
+        <div><h3>Prevention tips</h3><p>Practical steps to stop the problem from returning next season.</p></div>
+      </div>
+      <div class="get">
+        <span class="get-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <div><h3>A dashboard of your scans</h3><p>Totals, healthy versus infected, and the problems you meet most often.</p></div>
+      </div>
+      <div class="get">
+        <span class="get-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>
+        <div><h3>A PDF report</h3><p>Download any result to share with an advisor or keep for your records.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="how">
+  <div class="wrap">
+    <div class="section-head"><h2>How it works</h2></div>
+    <ol class="steps">
+      <li><h3>Upload</h3><p>Choose a clear JPG or PNG photo of a single leaf.</p></li>
+      <li><h3>Analyze</h3><p>An EfficientNetB4 deep learning model compares the leaf with what it learned from thousands of examples.</p></li>
+      <li><h3>Review</h3><p>See the predicted disease, the confidence and the model's runner-up guesses.</p></li>
+      <li><h3>Act</h3><p>Read treatment and prevention notes, then confirm with a local expert.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Supported crops</h2>
+    <ul class="crop-list"><li>Tomato</li><li>Potato</li><li>Pepper</li><li>Apple</li><li>Grape</li><li>Corn</li></ul>
+    <p class="muted">Photos of other plants will still get an answer from these classes, so the result may be wrong.</p>
+    <div class="cta-band" style="margin-top:2.5rem">
+      <h2>Have a leaf that looks off?</h2>
+      <a class="btn" href="{{ url_for('main.detect') }}">Upload a leaf image</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

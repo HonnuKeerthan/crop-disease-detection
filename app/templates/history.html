@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}History: LeafScan{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head head-row">
+    <div><h1>Prediction history</h1><p class="muted" style="margin:0">{{ rows|length }} saved prediction{{ '' if rows|length == 1 else 's' }}.</p></div>
+    {% if rows %}
+    <form class="inline-form" method="post" action="{{ url_for('main.clear_history') }}" data-confirm="Delete ALL your predictions and images? This cannot be undone.">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-danger" type="submit">Delete all history</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if rows %}
+  <div class="panel">
+    {% set back = url_for('main.history') %}
+    {% include "_history_table.html" %}
+  </div>
+  {% else %}
+  <div class="panel empty">
+    <h2>Nothing here yet</h2>
+    <p class="muted">Predictions you make will be saved here until you delete them.</p>
+    <a class="btn" href="{{ url_for('main.detect') }}">Upload a leaf image</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

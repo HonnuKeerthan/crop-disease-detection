@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}: LeafScan{% endblock %}
+{% block content %}
+<div class="wrap error-page">
+  <div class="code">{{ code }}</div>
+  <h1 style="font-size:2rem">{{ title }}</h1>
+  <p class="muted">{{ message }}</p>
+  <a class="btn" href="{{ url_for('main.home') }}">Back to home</a>
+</div>
+{% endblock %}

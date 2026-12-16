@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Detect disease: LeafScan{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <h1>Detect a leaf disease</h1>
+    <p class="muted">Upload a JPG or PNG photo, up to {{ max_mb }} MB.</p>
+  </div>
+
+  <div class="detect-grid" style="padding-bottom:2rem">
+    <form id="detect-form" method="post" enctype="multipart/form-data" data-max-bytes="{{ max_mb * 1048576 }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="dropzone" id="dropzone" for="image">
+        <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+        <div class="dz-empty">
+          <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <p style="margin:0;font-weight:600">Drop a leaf photo here, or click to browse</p>
+          <p class="muted" style="margin:.25rem auto 0">JPG, JPEG or PNG</p>
+        </div>
+        <div class="preview">
+          <img id="preview-img" alt="Preview of the selected leaf">
+          <div class="file-meta" id="file-meta"></div>
+        </div>
+      </label>
+      <div class="flash error" id="client-error" role="alert" hidden style="margin-top:1rem"></div>
+      <div class="detect-actions">
+        <button class="btn" id="detect-btn" type="submit" disabled>Detect disease</button>
+        <label class="btn btn-ghost" for="image" style="margin:0">Choose another image</label>
+      </div>
+    </form>
+
+    <aside class="panel">
+      <h2 style="font-size:1.25rem">For the best result</h2>
+      <ul class="tips">
+        <li>Photograph one leaf, filling most of the frame.</li>
+        <li>Use daylight and avoid heavy shadows or flash glare.</li>
+        <li>Keep the leaf in focus, with the symptoms visible.</li>
+        <li>Supported crops: tomato, potato, pepper, apple, grape and corn.</li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<div class="loading" id="loading" role="alert" aria-live="assertive">
+  <div><div class="spinner"></div><h2 style="font-size:1.4rem">Analyzing your leaf</h2><p class="muted" style="margin-inline:auto">The first analysis can take a little longer while the model loads.</p></div>
+</div>
+{% endblock %}

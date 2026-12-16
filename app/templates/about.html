@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}About: LeafScan{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head"><h1>About this project</h1></div>
+  <div class="prose" style="padding-bottom:2rem">
+    <p class="lead">LeafScan is a web application that detects crop diseases from a photo of a leaf, using a deep learning image classifier.</p>
+
+    <h2>Project overview</h2>
+    <p>You upload a leaf image. The Flask backend validates and resizes it, a trained neural network predicts one of 27 classes, and the app looks up symptoms, causes, treatment and prevention for that class. Each result is saved to a SQLite database so you can review it in the dashboard.</p>
+
+    <h2>How the machine learning works</h2>
+    <p>The model is <strong>EfficientNetB4</strong>, a convolutional neural network pretrained on ImageNet. It already knows how to recognize edges, textures and shapes. We reuse that knowledge, a method called transfer learning, and train a new classification layer on plant leaf images. A second phase gently fine-tunes the top layers of the network.</p>
+    <p>Images are resized to 380 × 380 pixels. During training, random flips, rotations, zooms and contrast changes (data augmentation) help the model cope with different photos. The data is split into separate training, validation and test sets, and the accuracy shown in the project README comes from the untouched test set.</p>
+    <p>The confidence percentage is the model's softmax probability for its top class. It shows how strongly the model prefers that class. It is not a guarantee that the answer is correct.</p>
+
+    <h2>Limitations</h2>
+    <p>The training data (PlantVillage) is made of single leaves photographed on plain backgrounds, so accuracy on busy field photos is likely lower than on the test set. The model only knows six crops. It will always pick one of its 27 classes, even for a plant or problem it has never seen. Use the result as a first hint and confirm it with a local agricultural expert.</p>
+
+    <h2>Technologies used</h2>
+    <ul class="tech-grid">
+      <li><strong>Python 3.10</strong><span>Language for the backend and ML</span></li>
+      <li><strong>Flask</strong><span>Web framework and routing</span></li>
+      <li><strong>TensorFlow and Keras</strong><span>Model building and training</span></li>
+      <li><strong>EfficientNetB4</strong><span>Image classification network</span></li>
+      <li><strong>NumPy, Pandas, Matplotlib</strong><span>Data handling and charts</span></li>
+      <li><strong>Scikit-learn</strong><span>Confusion matrix and classification report</span></li>
+      <li><strong>SQLite</strong><span>Users, history and disease notes</span></li>
+      <li><strong>HTML, CSS, JavaScript</strong><span>Responsive interface</span></li>
+      <li><strong>ReportLab</strong><span>PDF reports</span></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
