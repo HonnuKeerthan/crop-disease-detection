@@ -130,37 +130,13 @@ Open <http://127.0.0.1:5001>, create an account, and upload a leaf image. (Port 
 
 The app needs `models/crop_model.keras` to make predictions. Without it, the detect page shows a message telling you to train the model.
 
-## Tests
-
-```bash
-python -m unittest tests.smoke_test -v
-```
-
-The smoke test covers registration, login, upload validation, prediction storage, dashboard, PDF report, delete, and access control. It uses a stand-in for the model, so it checks the web app, not model accuracy.
-
-
-```
-
-## Sharing the model and dataset (GitHub size limits)
-
-GitHub rejects files over 100 MB, and the trained model and dataset are larger than that. They are git-ignored. Options:
-
-- **GitHub Releases:** attach `crop_model.keras` (up to 2 GB per file) to a release.
-- **Hugging Face Hub:** free hosting for model files.
-- **Git LFS:** version large files (free quota is limited).
-- **Google Drive:** share a download link and note it here.
-
-Document the download link and where to place the file (`models/`) in this README.
-
-## Security notes
-
-- Uploads are limited to JPG/JPEG/PNG, 8 MB, verified with Pillow, and saved under random filenames.
-- Passwords are hashed; all forms use CSRF tokens; users can only see their own images and results.
-- Before deploying publicly, set a `SECRET_KEY` environment variable, use HTTPS, and run behind a production server (for example gunicorn), not `python run.py`.
-
-## License
-
-Choose a license (for example MIT) and add a `LICENSE` file. PlantVillage has its own license terms; check them before redistributing the data.
-
 ## Project demo
 https://youtu.be/EqgCkVfYP_4
+
+
+
+
+
+
+
+
